@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "allied_assault",
+  "name": "Allied Assault",
+  "version": "1.0.0",
+  "authors": [
+    "Bunny"
+  ],
+  "description": "Replaces the Allied infantry with sprites to look more like the 82nd Airborne, includes custom gun sprites and audio.",
+  "category": "Art",
+  "tags": [],
+  "load_priority": 50,
+  "game_version": ">=0.5.3",
+  "entry_patch": "qm.toml",
+  "update_keys": ["GitHub:BunnyThingy/MnB-Allied-Assault#Allied-Assault.zip"],
+  "relationships": {
+    "requires": {},
+    "recommends": {},
+    "suggests": {},
+    "conflicts": {},
+    "load_after": [],
+    "load_before": [],
+    "provides": []
+  }
+}
