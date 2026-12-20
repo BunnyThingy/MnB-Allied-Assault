@@ -4,5 +4,5 @@ priority = 50
 
 [publish]
 repository = "BunnyThingy/MnB-Allied-Assault"
-asset = "whatever-you-zip-name-will-ALWAYS-BE.zip"
-summary = "this text will be displayed in the mod browser front and center, and on the wiki"
+asset = "Allied-Assault.zip"
+summary = "Replaces the Allied infantry with sprites to look more like the 82nd Airborne, includes custom gun sprites and audio"
