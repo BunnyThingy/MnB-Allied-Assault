@@ -12,7 +12,7 @@
   "load_priority": 50,
   "game_version": ">=0.5.3",
   "entry_patch": "qm.toml",
-  "update_keys": [GitHub:BunnyThingy/MnB-Allied-Assault#Allied-Assault.zip],
+  "update_keys": ["GitHub:BunnyThingy/MnB-Allied-Assault#Allied-Assault.zip"],
   "relationships": {
     "requires": {},
     "recommends": {},
