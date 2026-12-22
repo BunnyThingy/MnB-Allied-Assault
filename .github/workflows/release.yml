@@ -1,0 +1,45 @@
+name: Release mod
+
+# To release: Actions tab > Release mod > Run workflow.
+# Zips the mod folder on the default branch (the one folder with a mod.json) and publishes it
+# as release v<version>, with the version from mod.json. Raise the version in mod.json and
+# qm.toml before each release. Nothing here names the mod, so other mod repositories can copy it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Zip and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          shopt -s nullglob
+          mods=(*/mod.json)
+          [ ${#mods[@]} -eq 1 ] || fail "Expected one folder with a mod.json, found ${#mods[@]}."
+          folder=${mods[0]%/mod.json}
+
+          read_json() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8-sig"))[sys.argv[2]])' "$folder/mod.json" "$1"; }
+          name=$(read_json name)
+          version=$(read_json version)
+          toml_version=$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["manifest"]["version"])' "$folder/qm.toml")
+          [ "$version" = "$toml_version" ] || fail "mod.json says $version but qm.toml says $toml_version. Make them the same."
+
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag"; then
+            fail "$tag already exists. Raise the version in $folder/mod.json and $folder/qm.toml first."
+          fi
+
+          git archive --format=zip --output="$folder.zip" HEAD "$folder"
+          gh release create "$tag" "$folder.zip" --target "$(git rev-parse HEAD)" --title "$name $version" --generate-notes
+          echo "Published $name $version as $tag." >> "$GITHUB_STEP_SUMMARY"
