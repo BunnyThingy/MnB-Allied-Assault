@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "allied_assault",
   "name": "Allied Assault",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     "Bunny"
   ],
   "description": "Replaces the Allied infantry with sprites to look more like the 82nd Airborne, includes custom gun sprites and audio.",
-  "category": "Art",
+  "category": "Visuals",
   "tags": [],
   "load_priority": 50,
   "game_version": ">=0.5.3",
